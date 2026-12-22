@@ -4,3 +4,24 @@
 @import './tokens/spacing.css';
 @import './tokens/borders.css';
 @import './tokens/base.css';
+
+/* Phones: logo on its own row with the nav beneath, and the contact email
+   scaled to the screen, so neither runs off the right edge. */
+@media (max-width: 520px) {
+  header[data-screen-label="nav"] > div {
+    height: auto !important;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 16px !important;
+    padding-bottom: 14px !important;
+  }
+  header[data-screen-label="nav"] nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px !important;
+  }
+  [data-screen-label="contact"] a[href^="mailto:"],
+  [data-screen-label="contact-footer"] a[href^="mailto:"] {
+    font-size: 5.7vw !important;
+  }
+}
